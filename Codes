@@ -1,0 +1,353 @@
+// console.log("Start");
+
+// fetchData().then(() => console.log("Done"));
+
+// console.log("End");
+
+
+
+
+
+// async function run() {
+//   console.log("Start");
+//   await fetchData();
+//   console.log("Done");
+//   console.log("End");
+// }
+// run();
+// console.log("The End");
+
+// function asyncAdd(a, b, callback) {
+//   setTimeout(() => {
+//     const result = a + b;
+//     callback(result);
+//   }, 2000);
+//   console.log("During");
+// }
+
+// console.log("Start");
+// asyncAdd(2, 3, (res) => console.log("Callback:", res));
+// console.log("End");
+// // function greet(name) {
+//   console.log("Hello, " + name);
+// }
+
+// function processUserInput(callback) {
+//   const name = "Alice";
+//   callback(name); // call the function you passed
+//   console.log("Hi");
+// }
+
+// processUserInput(greet); // "Hello, Alice"
+// console.log("The End");
+
+console.log(8 == '8');
+
+
+// async function demo() {
+//   console.log("Start");
+
+//   await new Promise(resolve => setTimeout(resolve, 000)); // waits 2 seconds
+
+//   console.log("End");
+// }
+
+// demo();
+// console.log("Byeeeeeeee");
+
+
+
+
+// function greet(name, callback) {
+//   console.log("Hello, " + name);
+//   callback(); // called immediately
+//   console.log("Bye");
+//   console.log("Bye");
+// }
+
+// greet("Alice", () => {
+//   console.log("This is a synchronous callback");
+//   console.log("Byee");
+// });
+
+// // Output:
+// // Hello, Alice
+// // This is a synchronous callback
+
+
+
+
+
+
+
+
+
+// async function demo() {
+//   console.log("Before await");
+//   await Promise.resolve();
+//   console.log("After await");
+//   console.log("After awaiting");
+// }
+
+// demo();
+// console.log("Outside");
+
+
+
+
+
+
+// setTimeout(() => console.log("Timeout finished"), 0);
+// let canEat = {
+//   eat() {
+//     console.log(`${this.name} is eating.`);
+//   }
+// };
+
+// let canWalk = {
+//   walk() {
+//     console.log(`${this.name} is walking.`);
+//   }
+// };
+
+// function Person(name) {
+//   this.name = name;
+// }
+
+// // Here’s the line:
+// Object.assign(Person.prototype, canEat, canWalk);
+
+// let john = new Person("John");
+// john.eat();  // John is eating.
+// john.walk(); // John is walking.
+
+
+// function* normalGen() {
+//   yield 1;
+//   yield 2;
+// }
+
+// async function* asyncGen() {
+//   yield await Promise.resolve(1);
+//   yield await Promise.resolve(2);
+// }
+
+// for (const v of normalGen()) console.log(v);
+// // Output: 1, 2 (immediately)
+
+// (async () => {
+//   for await (const v of asyncGen()) console.log(v);
+// })();
+// Output: 1, 2 (after resolving promises)
+
+// const promise = new Promise((resolve, reject) => {
+//   setTimeout(() => resolve("Done!"), 1000);
+// });
+
+// console.log(promise); // Pending
+
+// promise.then((value) => console.log(value)); // After 1s → "Done!"
+
+
+
+// let canEat = {
+//   eat() { console.log(`${this.name} is eating`); }
+// };
+
+// let canWalk = {
+//   walk() { console.log(`${this.name} is walking`); }
+// };
+
+// class Person {
+//   constructor(name) { this.name = name; }
+// }
+
+// Object.assign(Person.prototype, canEat, canWalk);
+
+// let p = new Person("Bob");
+// p.eat();  // Bob is eating
+// p.walk(); // Bob is walking
+
+
+
+// function recurse() {
+//   recurse(); // infinite recursion
+// }
+
+// try {
+//   recurse();
+// } catch (err) {
+//   console.error("Caught:", err.name, "-", err.message);
+// }
+
+
+
+// try {
+//   let arr = new Array(10 ** 20); // too large
+// } catch (err) {
+//   console.error("Caught:", err.name, "-", err.message);
+// }
+
+// class Article {
+//   constructor(title, date) {
+//     this.title = title;
+//     this.date = date;
+//   }
+
+//   static createTodays() {
+//     return new Article("Today's Digest", new Date());
+//   }
+// }
+
+// let todayArticle = Article.createTodays();
+// console.log(todayArticle.title); // Today's Digest
+
+
+
+// let user = {
+//   name: "Alice",
+//   greet() {
+//     let name = "Bob";
+//     let arrow = () => console.log(this.name);
+//     arrow();
+//   }
+// };
+
+// user.greet(); 
+
+
+// //  Object -> JSON
+// let user = { name: "Alice", age: 25 };
+// let json = JSON.stringify(user);
+
+// console.log(json); // '{"name":"Alice","age":25}'
+// console.log(typeof json); // "string"
+
+
+
+// // JSON -> Object
+// let json1 = '{"name":"Alice","age":25}';
+// let obj = JSON.parse(json1);
+
+// console.log(obj)
+// console.log(obj.name); // "Alice"
+// console.log(typeof obj); // "object"
+
+// let user = {
+//   firstName: "John",
+//   sayHi() {
+//     console.log(`Hello, ${this.firstName}!`);
+//   }
+// };
+
+// user.sayHi(); // Hello, undefined!
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+// let user = { firstName: "John", say : "Thanks" };
+
+// function greet() {
+//   console.log(this.firstName);
+// }
+
+// function thank(){
+//   console.log(this.say);
+// }
+
+// let greetUser = greet.bind(user);
+// let thankUser = thank.bind(user);
+// greetUser(); // John
+// thankUser();
+
+
+
+
+// function showName(firstName, lastName, ...titles) {
+//   console.log(firstName + ' ' + lastName);
+//   console.log(titles); // array of extra arguments
+//   console.log(typeof titles)
+// }
+
+// showName("Julius", "Caesar");
+
+
+// function makeCounter() {
+//   let count = 0;
+//   return function() {
+//     return count++;
+//   };
+// }
+
+// let counter1 = makeCounter();
+// let counter2 = makeCounter();
+
+// alert(counter1()); // 0
+// alert(counter1()); // 1
+// alert(counter2()); // 0 independent
+// alert(counter2()); // 1 
+
+// function sayHi(name) {
+//   console.log("Hi " + name);
+// }
+
+
+// function decorator(func) {
+//   return function(name) {
+//     console.log("Calling function...");
+//     func(name); // call the original function
+//   };
+// }
+
+// let wrapped = decorator(sayHi);
+
+// wrapped("Alice");
+// // Output:
+// // Calling function...
+// // Hi Alice
+
+
+// function greet(phrase) {
+//   console.log(`${phrase}, ${this.firstName}!`);
+// }
+// let user = { firstName: "John" };
+// let greetUser = greet.bind(user);
+// greetUser("Hello"); // Hello, John!
+// greetUser("Bye");   // Bye, John!
+
+// user.lastName = "Paul";
+// greetUser(user.lastName)
+// console.log(user.lastName);
+// let user = {
+//   // underscore means "internal" variable
+
+//   get age() {
+//     return this._age;
+//   },
+
+//   set age(value) {
+//     if (value < 0) {
+//       console.log("Age can't be negative!");
+//     } else {
+//       this._age = value;
+//     }
+//   }
+// };
+
+// user.age = 25; //  ok
+// console.log(user.age); // 25
+
+// user.age = -5; //  "Age can't be negative!"
+// console.log(user.age);
